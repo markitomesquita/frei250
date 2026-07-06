@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Guia de Visita — Frei Caneca 250</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f2;
+    --card: #ffffff;
+    --primary: #1a1a1a;
+    --secondary: #555;
+    --accent: #c97a2a;
+    --accent-light: #fdf3e7;
+    --border: #e8e6e2;
+    --dialogue: #f0f4ff;
+    --dialogue-border: #c5d0f0;
+    --warn: #fff4e5;
+    --warn-border: #f5c97a;
+    --success: #edf7ed;
+    --success-border: #a8d5a8;
+    --r: 14px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--primary);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: #1a1a1a;
+    color: white;
+    padding: 28px 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    margin: 16px;
+    padding: 16px 18px;
+    border-radius: var(--r);
+    font-size: 14.5px;
+    color: #5a3a10;
+    line-height: 1.65;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin: 12px 16px;
+  }
+
+  details {
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    -webkit-appearance: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .sum-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .sum-text {
+    flex: 1;
+  }
+  .sum-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .sum-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+
+  .sum-arrow {
+    font-size: 18px;
+    color: var(--secondary);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  details[open] .sum-arrow {
+    transform: rotate(90deg);
+  }
+
+  .details-body {
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  /* ── FICHA TÉCNICA ── */
+  .ficha-row {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .ficha-row:last-child { border-bottom: none; }
+  .ficha-label {
+    font-size: 12px;
+    color: var(--secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 100px;
+    padding-top: 1px;
+  }
+  .ficha-value {
+    font-size: 15px;
+    font-weight: 500;
+    flex: 1;
+    line-height: 1.45;
+  }
+  .ficha-value.destaque {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  /* ── REFORMA TABLE ── */
+  .reforma-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .reforma-item:last-child { border-bottom: none; }
+  .reforma-what {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .reforma-what::before {
+    content: "✓";
+    color: #3a9e5f;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .reforma-why {
+    font-size: 14px;
+    color: var(--secondary);
+    line-height: 1.55;
+    padding-left: 22px;
+  }
+
+  /* ── LOCALIZAÇÃO ── */
+  .loc-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .loc-item:last-child { border-bottom: none; }
+  .loc-dist {
+    background: var(--accent);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .loc-text {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .loc-tip {
+    background: var(--success);
+    border: 1px solid var(--success-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #2a5e2a;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── ROTEIRO ── */
+  .step {
+    margin-bottom: 18px;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .step-num {
+    background: var(--primary);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .step-pre {
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #5a3a10;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .step-pre ul { padding-left: 16px; margin-top: 4px; }
+  .step-pre li { margin-bottom: 4px; }
+  .dialogue {
+    background: var(--dialogue);
+    border: 1px solid var(--dialogue-border);
+    border-radius: 0 12px 12px 12px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #1a2a5e;
+    line-height: 1.7;
+    font-style: italic;
+    position: relative;
+  }
+  .dialogue::before {
+    content: "Sugestão de fala:";
+    display: block;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    color: #6878c0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── OBJEÇÕES ── */
+  .obj-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .obj-item:last-child { margin-bottom: 0; }
+  .obj-q {
+    background: #f9f7f4;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .obj-q::before {
+    content: "💬";
+    font-style: normal;
+    flex-shrink: 0;
+  }
+  .obj-a {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+    font-style: italic;
+  }
+  .obj-a::before {
+    content: "→ ";
+    font-style: normal;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── PÓS-VISITA ── */
+  .form-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .form-item:last-child { border-bottom: none; }
+  .form-check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── AVISO IMPORTANTE ── */
+  .aviso {
+    background: var(--warn);
+    border: 1px solid var(--warn-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 14.5px;
+    color: #7a4a00;
+    line-height: 1.65;
+    margin-top: 16px;
+    font-weight: 500;
+  }
+  .aviso strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+
+  /* ── CONTATOS ── */
+  .contato-card {
+    background: var(--primary);
+    color: white;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .contato-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .contato-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .contato-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .contato-num {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-label">Guia de Visita</div>
+  <h1>Frei Caneca 250 · Apt 55</h1>
+  <div class="header-sub">Consolação, São Paulo · 5º andar</div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  Olá! Este guia foi preparado pelo Marcus para te ajudar a conduzir as visitas. Você não precisa saber nada de imobiliário — só seguir o roteiro, usar os argumentos e capturar as informações do final. O Marcus cuida da negociação depois. 🙌
+</div>
+
+<!-- 1. FICHA TÉCNICA -->
+<div class="section">
+  <details open>
+    <summary>
+      <div class="sum-icon">📋</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 1</div>
+        <div class="sum-title">Ficha Técnica</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+      <div class="ficha-row">
+        <div class="ficha-label">Endereço</div>
+        <div class="ficha-value">Rua Frei Caneca 250, Apt 55 — 5º andar</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Área</div>
+        <div class="ficha-value">61 m² úteis</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Dormitórios</div>
+        <div class="ficha-value">2 (sendo 1 suíte com banheiro privativo)</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Banheiros</div>
+        <div class="ficha-value">2 completos (suíte + social)</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Garagem</div>
+        <div class="ficha-value">1 vaga de uso livre — sem carro bloqueando, sem precisar deixar chave. Diferencial raro na região central.</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Condomínio</div>
+        <div class="ficha-value">R$ 1.380/mês — portaria das 6h à meia-noite, 2 elevadores, solário no rooftop</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">IPTU</div>
+        <div class="ficha-value">R$ 88/mês</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Preço</div>
+        <div class="ficha-value destaque">R$ 699.000</div>
+      </div>
+      <div class="ficha-row">
+        <div class="ficha-label">Proprietário</div>
+        <div class="ficha-value">Marcus · (11) 99153-3610 · WhatsApp</div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- 2. REFORMA -->
+<div class="section">
+  <details>
+    <summary>
+      <div class="sum-icon">🔨</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 2</div>
+        <div class="sum-title">O Que Foi Reformado</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+      <p style="font-size:14px;color:var(--secondary);margin-bottom:14px;">Esta é a parte mais importante. Reformado do <strong>zero</strong> — cada item abaixo é um argumento de valor.</p>
+
+      <div class="reforma-item">
+        <div class="reforma-what">Instalação elétrica 100% nova (cabos + quadro)</div>
+        <div class="reforma-why">Sem risco de curto, sem obra surpresa. Suporta aparelhos modernos sem problema.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Hidráulica 100% nova</div>
+        <div class="reforma-why">Sem vazamento oculto. Sem necessidade de obra por anos.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Água quente a gás em todos os pontos</div>
+        <div class="reforma-why">Conforto que poucos aptos da região têm. Torneiras e chuveiros todos com água quente instantânea.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Aquecedor a gás 26L instalado</div>
+        <div class="reforma-why">Equipamento top de linha, funcionando. Não precisa comprar nem instalar nada.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Revestimentos todos novos</div>
+        <div class="reforma-why">Parece um apartamento novo. Sem pintura descascando, sem azulejo trincado.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Piso de taco restaurado nos dormitórios</div>
+        <div class="reforma-why">Taco original restaurado — mais valorizado que laminado. Durável e bonito.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Marcenaria nas pias (cozinha e banheiros)</div>
+        <div class="reforma-why">Acabamento de alto padrão. Não é móvel de loja — é fixo e sob medida.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Cooktop instalado</div>
+        <div class="reforma-why">Já vem com fogão a gás. Pronto para usar.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Infraestrutura de AC instalada</div>
+        <div class="reforma-why">Tubulação e pontos elétricos já feitos. Só comprar e instalar os aparelhos — sem quebrar parede.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">Projeto de arquitetura e marcenaria inclusos</div>
+        <div class="reforma-why">O comprador recebe o projeto completo de arquitetura e marcenaria. Caso queira fazer ajustes ou replicar o conceito em outro espaço, já tem tudo documentado.</div>
+      </div>
+      <div class="reforma-item">
+        <div class="reforma-what">2º dormitório pode virar living ampliado</div>
+        <div class="reforma-why">A parede do dormitório menor é drywall. Pode ser retirada sem obra pesada, transformando o apartamento em um loft com living generoso — ótima flexibilidade para quem não precisa do segundo quarto.</div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- 3. LOCALIZAÇÃO -->
+<div class="section">
+  <details>
+    <summary>
+      <div class="sum-icon">📍</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 3</div>
+        <div class="sum-title">Localização</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+      <div class="loc-item">
+        <div class="loc-dist">300m</div>
+        <div class="loc-text">Shopping Frei Caneca — cinema, restaurantes, academia, tudo a pé</div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-dist">600m</div>
+        <div class="loc-text">Metrô Higienópolis-Mackenzie (Linha 4 Amarela) — conecta ao aeroporto e ao centro</div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-dist">400m</div>
+        <div class="loc-text">Parque Augusta — um dos parques urbanos mais amados de SP, recentemente revitalizado</div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-dist">1 km</div>
+        <div class="loc-text">Avenida Paulista — centro financeiro e cultural da cidade</div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-dist">600m</div>
+        <div class="loc-text">Futura estação Saracura 14 Bis (nova Linha Laranja, em obras)</div>
+      </div>
+      <div class="loc-tip">
+        💡 <strong>Argumento de valorização:</strong> A nova Linha Laranja vai passar a 600m do apartamento. Historicamente, imóveis próximos a novas estações valorizam entre 15% e 30% após a abertura. Quem compra agora, compra antes dessa valorização.
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- 4. ROTEIRO -->
+<div class="section">
+  <details>
+    <summary>
+      <div class="sum-icon">🗺️</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 4</div>
+        <div class="sum-title">Roteiro da Visita</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+
+      <div class="step">
+        <div class="step-pre">
+          <strong>Antes de receber o visitante:</strong>
+          <ul>
+            <li>Chegue 10 minutos antes</li>
+            <li>Abra todas as janelas para arejar e entrar luz</li>
+            <li>Deixe as luzes acesas em todos os cômodos</li>
+            <li>Verifique se está limpo e organizado</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-label">Receba na entrada</div>
+        </div>
+        <div class="dialogue">Oi, tudo bem? Seja bem-vindo! Eu sou [seu nome], estou aqui representando o Marcus, o proprietário. Ele não pode estar presente hoje, mas fica disponível por WhatsApp para qualquer dúvida. Vou te mostrar o apartamento com calma — fique à vontade para perguntar qualquer coisa.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-label">Sala</div>
+        </div>
+        <div class="dialogue">Esse é o living. Note o pé direito e a luminosidade — as janelas pegam boa luz durante o dia. Os revestimentos são todos novos — reforma de 2026, praticamente zero uso.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-label">Cozinha</div>
+        </div>
+        <div class="dialogue">A cozinha tem marcenaria sob medida — não é móvel de loja, é fixo. O cooktop já está instalado. E água quente a gás em toda a cozinha, o que é raro nessa faixa de preço. A hidráulica e elétrica são completamente novas — sem surpresa de obra.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <div class="step-label">Suíte</div>
+        </div>
+        <div class="dialogue">Esse é o dormitório principal, a suíte. Tem banheiro privativo. O piso de taco foi completamente restaurado — ele é original do prédio e tem muito mais valor e durabilidade do que piso laminado. Preste atenção na qualidade.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <div class="step-label">Banheiro da suíte</div>
+        </div>
+        <div class="dialogue">A pia tem marcenaria sob medida. O chuveiro tem água quente instantânea a gás — aquecedor de 26 litros instalado. Pressão ótima, sem depender de chuveiro elétrico.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">6</div>
+          <div class="step-label">2º dormitório</div>
+        </div>
+        <div class="dialogue">O segundo dormitório também tem piso de taco restaurado. É um cômodo muito versátil — quarto, escritório, quarto de hóspede.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">7</div>
+          <div class="step-label">Banheiro social</div>
+        </div>
+        <div class="dialogue">Segundo banheiro completo, com a mesma qualidade de acabamento. Também com água quente a gás.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">8</div>
+          <div class="step-label">Estrutura de AC</div>
+        </div>
+        <div class="dialogue">Aqui você vê os pontos de infraestrutura de ar-condicionado instalados na reforma. Já tem tubulação e ponto elétrico preparados. Para instalar o ar é só comprar o aparelho e contratar o instalador — sem quebrar parede, sem obra.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-num">9</div>
+          <div class="step-label">Encerramento</div>
+        </div>
+        <div class="dialogue">Esse é o apartamento. Completamente reformado, entrega imediata. O Marcus cuida da negociação diretamente. Você quer que eu passe o contato dele agora? Ele responde rápido. Se quiser ver de novo ou trazer alguém, é só marcar.</div>
+      </div>
+
+    </div>
+  </details>
+</div>
+
+<!-- 5. OBJEÇÕES -->
+<div class="section">
+  <details>
+    <summary>
+      <div class="sum-icon">🛡️</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 5</div>
+        <div class="sum-title">Respostas para Objeções</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+
+      <div class="obj-item">
+        <div class="obj-q">O preço está alto. Vi apartamentos mais baratos na região.</div>
+        <div class="obj-a">Entendo. A diferença é o nível da reforma — elétrica, hidráulica, marcenaria, tudo novo. Aptos mais baratos normalmente precisam de obra imediata que custa R$ 100k a R$ 150k. Aqui você entra e já mora. Mas o Marcus está aberto a conversar — quer que eu passe o contato?</div>
+      </div>
+
+      <div class="obj-item">
+        <div class="obj-q">Precisaria financiar. Vocês aceitam?</div>
+        <div class="obj-a">Sim, o proprietário aceita financiamento. É interessante você ter uma carta de crédito aprovada ou já saber qual banco pretende usar. O Marcus pode te orientar melhor nos próximos passos.</div>
+      </div>
+
+      <div class="obj-item">
+        <div class="obj-q">O apartamento é um pouco pequeno para mim.</div>
+        <div class="obj-a">61m² bem distribuídos rendem muito mais do que parece. A planta é funcional, sem áreas perdidas. E os dois banheiros e a suíte são um diferencial raro nesse tamanho. Vale pensar no custo-benefício da localização.</div>
+      </div>
+
+      <div class="obj-item">
+        <div class="obj-q">Posso visitar de novo / trazer meu cônjuge?</div>
+        <div class="obj-a">Claro! É só me avisar ou falar direto com o Marcus pelo WhatsApp. Ele organiza rapidinho. [Peça o contato da pessoa e avise o Marcus.]</div>
+      </div>
+
+      <div class="obj-item">
+        <div class="obj-q">Qual o valor do condomínio e IPTU?</div>
+        <div class="obj-a">Condomínio é R$ 1.380/mês — portaria das 6h à meia-noite, dois elevadores e solário no rooftop. IPTU é R$ 88/mês. Bem razoável para a região central.</div>
+      </div>
+
+      <div class="obj-item">
+        <div class="obj-q">Você é a corretora?</div>
+        <div class="obj-a">Não, sou amiga do proprietário e estou aqui para mostrar o apartamento. A negociação é direta com ele — sem intermediário, sem taxa de corretagem para o comprador.</div>
+      </div>
+
+    </div>
+  </details>
+</div>
+
+<!-- 6. PÓS-VISITA -->
+<div class="section">
+  <details>
+    <summary>
+      <div class="sum-icon">📝</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 6</div>
+        <div class="sum-title">Depois da Visita</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+      <p style="font-size:14px;color:var(--secondary);margin-bottom:14px;">Para cada visita, manda uma mensagem para o Marcus com estas informações:</p>
+
+      <div class="form-item"><div class="form-check"></div><div>Nome completo do visitante</div></div>
+      <div class="form-item"><div class="form-check"></div><div>Telefone / WhatsApp</div></div>
+      <div class="form-item"><div class="form-check"></div><div>Compra para moradia ou investimento?</div></div>
+      <div class="form-item"><div class="form-check"></div><div>Vai financiar ou é à vista?</div></div>
+      <div class="form-item"><div class="form-check"></div><div>Gostou? Deu sinal de interesse? Quer voltar?</div></div>
+      <div class="form-item"><div class="form-check"></div><div>Alguma objeção ou dúvida que ficou sem resposta?</div></div>
+
+      <div class="aviso">
+        <strong>⚠️ Importante</strong>
+        NUNCA negocie preço ou aceite proposta em nome do Marcus. Se o visitante fizer uma oferta, diga: <em>"Vou repassar para o Marcus e ele te retorna ainda hoje."</em> Anote o valor e avise imediatamente.
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- 7. CONTATOS -->
+<div class="section">
+  <details>
+    <summary>
+      <div class="sum-icon">📞</div>
+      <div class="sum-text">
+        <div class="sum-num">Seção 7</div>
+        <div class="sum-title">Contatos</div>
+      </div>
+      <div class="sum-arrow">›</div>
+    </summary>
+    <div class="details-body">
+      <div class="contato-card">
+        <div class="contato-icon">👤</div>
+        <div>
+          <div class="contato-label">Proprietário</div>
+          <div class="contato-name">Marcus</div>
+          <div class="contato-num">(11) 99153-3610 · WhatsApp</div>
+        </div>
+      </div>
+      <div class="contato-card">
+        <div class="contato-icon">🏢</div>
+        <div>
+          <div class="contato-label">Portaria</div>
+          <div class="contato-name">Maria</div>
+          <div class="contato-num">(11) 98254-3689</div>
+        </div>
+      </div>
+      <div class="contato-card">
+        <div class="contato-icon">🔑</div>
+        <div>
+          <div class="contato-label">Síndico</div>
+          <div class="contato-name">Leandro</div>
+          <div class="contato-num">(11) 98558-0045</div>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<div class="footer">
+  Preparado pelo Marcus para uso nas visitas.<br>
+  Qualquer dúvida durante a visita, liga para ele. 🙏
+</div>
+
+</body>
+</html>

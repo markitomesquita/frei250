@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Como Funciona o Pagamento — Frei Caneca 250</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f4f2;
+    --card: #ffffff;
+    --primary: #1a1a1a;
+    --secondary: #666;
+    --accent: #c97a2a;
+    --accent-light: #fdf3e7;
+    --border: #e5e3df;
+    --green: #2e7d52;
+    --green-light: #edf7f1;
+    --blue: #1a3a6e;
+    --blue-light: #edf0f9;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --r: 14px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--primary); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  .header { background: #1a1a1a; color: white; padding: 28px 20px 24px; }
+  .header-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; font-weight: 600; }
+  .header h1 { font-size: 21px; font-weight: 600; letter-spacing: -0.3px; }
+  .header-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .intro { padding: 20px 20px 8px; font-size: 14px; color: var(--secondary); line-height: 1.65; }
+
+  .section { margin: 12px 16px; }
+  .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--secondary); margin-bottom: 8px; padding-left: 2px; }
+
+  /* TAB SELECTOR */
+  .tabs { display: flex; gap: 8px; margin: 16px 16px 0; }
+  .tab { flex: 1; padding: 12px 8px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; text-decoration: none; display: block; }
+  .tab.vista { background: var(--green-light); color: var(--green); border-color: #a8d5bb; }
+  .tab.financiamento { background: var(--blue-light); color: var(--blue); border-color: #b0c0e0; }
+
+  /* STEP LIST */
+  .steps { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+  .step { display: flex; gap: 16px; padding: 18px 18px; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .step-num.green { background: var(--green-light); color: var(--green); }
+  .step-num.blue { background: var(--blue-light); color: var(--blue); }
+  .step-body { flex: 1; }
+  .step-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .step-desc { font-size: 13.5px; color: var(--secondary); line-height: 1.55; }
+  .step-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 6px; }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-orange { background: var(--accent-light); color: var(--accent); }
+
+  /* HIGHLIGHT BOX */
+  .highlight { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; margin: 10px 0 0; }
+  .highlight-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .highlight-title.green { color: var(--green); }
+  .highlight-title.blue { color: var(--blue); }
+  .hl-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .hl-row:last-child { border-bottom: none; }
+  .hl-label { color: var(--secondary); }
+  .hl-val { font-weight: 600; }
+
+  /* FAQ */
+  details { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 8px; }
+  summary { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; cursor: pointer; list-style: none; -webkit-appearance: none; font-weight: 600; font-size: 14.5px; }
+  summary::-webkit-details-marker { display: none; }
+  .arrow { font-size: 18px; color: #bbb; transition: transform 0.2s; }
+  details[open] .arrow { transform: rotate(90deg); }
+  .faq-body { padding: 0 18px 18px; font-size: 14px; color: var(--secondary); line-height: 1.65; border-top: 1px solid var(--border); padding-top: 14px; }
+
+  /* AVISO */
+  .aviso { background: var(--accent-light); border: 1px solid #f0c090; border-radius: var(--r); padding: 16px 18px; margin: 10px 0 0; }
+  .aviso-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px; }
+  .aviso p { font-size: 13.5px; color: #7a4a00; line-height: 1.6; }
+
+  .divider { height: 1px; background: var(--border); margin: 4px 16px 12px; }
+  .footer { text-align: center; padding: 28px 20px; font-size: 12px; color: #aaa; line-height: 1.7; }
+  .contact-block { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; margin: 10px 0 0; text-align: center; }
+  .contact-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .contact-phone { font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
+  .contact-sub { font-size: 13px; color: var(--secondary); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Frei Caneca 250 · Apto 55</div>
+  <h1>Como funciona o pagamento</h1>
+  <div class="header-sub">Venda direta com o proprietário · Consolação, São Paulo</div>
+</div>
+
+<div class="intro">
+  O imóvel está vinculado a um financiamento ativo na Caixa Econômica Federal. Isso é comum e tem solução simples — o processo é seguro, rotineiro nos cartórios e não exige que o vendedor quite o financiamento antes de receber o pagamento.
+</div>
+
+<!-- ======================== -->
+<!--  OPÇÃO 1: À VISTA        -->
+<!-- ======================== -->
+<div class="tabs">
+  <a class="tab vista" href="#vista">💵 Compra à Vista</a>
+  <a class="tab financiamento" href="#financiamento">🏦 Com Financiamento</a>
+</div>
+
+<div class="section" style="margin-top:16px" id="vista">
+  <div class="section-label">Compra à Vista — Passo a Passo</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num green">1</div>
+      <div class="step-body">
+        <div class="step-title">Proposta e negociação</div>
+        <div class="step-desc">Comprador faz proposta por escrito com valor e condições. Após aceite, parte-se para o contrato.</div>
+        <span class="step-tag tag-orange">~1–3 dias</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num green">2</div>
+      <div class="step-body">
+        <div class="step-title">Contrato de Compromisso de Compra e Venda</div>
+        <div class="step-desc">Documento que formaliza o acordo: valor, forma de pagamento, prazo para escritura e penalidades por desistência. Assinado por ambas as partes.</div>
+        <span class="step-tag tag-orange">~3–7 dias</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num green">3</div>
+      <div class="step-body">
+        <div class="step-title">Sinal (arras)</div>
+        <div class="step-desc">Valor negociável entre 5% e 10% do valor acordado (R$ 34.000 a R$ 68.000), pago pelo comprador na assinatura do contrato. Garante o negócio para ambas as partes.</div>
+        <span class="step-tag tag-green">Segurança para comprador e vendedor</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num green">4</div>
+      <div class="step-body">
+        <div class="step-title">Levantamento de documentação</div>
+        <div class="step-desc">Vendedor obtém: certidão de ônus do imóvel, certidões negativas pessoais, declaração de quitação de condomínio e IPTU. Comprador: documentos pessoais.</div>
+        <span class="step-tag tag-orange">~7–15 dias</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num green">5</div>
+      <div class="step-body">
+        <div class="step-title">Escritura com quitação simultânea</div>
+        <div class="step-desc">No cartório de notas, o comprador leva o valor total dividido em dois pagamentos simultâneos:</div>
+        <div style="margin-top:10px;padding:12px;background:var(--green-light);border-radius:10px;">
+          <div style="font-size:13px;color:var(--green);margin-bottom:6px;font-weight:700;">💸 Dois pagamentos no mesmo ato:</div>
+          <div style="font-size:13px;color:#1a5a35;margin-bottom:4px;">→ R$ 307.000 direto para a Caixa (quita o financiamento)</div>
+          <div style="font-size:13px;color:#1a5a35;">→ R$ 373.000 para o vendedor (saldo restante)</div>
+        </div>
+        <div class="step-desc" style="margin-top:8px">A Caixa confirma o recebimento e emite a baixa da alienação fiduciária no mesmo ato. O imóvel fica livre e a escritura é lavrada.</div>
+        <span class="step-tag tag-green">Processo seguro e rotineiro</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num green">6</div>
+      <div class="step-body">
+        <div class="step-title">Registro no Cartório de Imóveis</div>
+        <div class="step-desc">A escritura é registrada, transferindo oficialmente o imóvel para o nome do comprador. Custo pago pelo comprador.</div>
+        <span class="step-tag tag-orange">~5–15 dias úteis</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num green">7</div>
+      <div class="step-body">
+        <div class="step-title">Entrega das chaves</div>
+        <div class="step-desc">Após o registro confirmado, as chaves são entregues. O imóvel é do comprador.</div>
+        <span class="step-tag tag-green">✓ Concluído</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight" style="border-left: 3px solid var(--green);">
+    <div class="highlight-title green">📋 Resumo — Compra à Vista</div>
+    <div class="hl-row"><div class="hl-label">Prazo estimado total</div><div class="hl-val">30–45 dias</div></div>
+    <div class="hl-row"><div class="hl-label">ITBI (imposto de transmissão)</div><div class="hl-val">~3% do valor — pago pelo comprador</div></div>
+    <div class="hl-row"><div class="hl-label">Escritura + registro</div><div class="hl-val">~R$ 5.000–8.000 — pago pelo comprador</div></div>
+    <div class="hl-row"><div class="hl-label">Complexidade</div><div class="hl-val">Baixa — processo direto</div></div>
+  </div>
+</div>
+
+<!-- ======================== -->
+<!--  OPÇÃO 2: FINANCIAMENTO  -->
+<!-- ======================== -->
+<div class="divider" style="margin-top:20px"></div>
+
+<div class="section" id="financiamento">
+  <div class="section-label">Compra com Financiamento — Passo a Passo</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num blue">1</div>
+      <div class="step-body">
+        <div class="step-title">Proposta e negociação</div>
+        <div class="step-desc">Comprador faz proposta informando que vai financiar parte do valor. Importante especificar: valor de entrada, valor a financiar e banco pretendido.</div>
+        <span class="step-tag tag-orange">~1–3 dias</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num blue">2</div>
+      <div class="step-body">
+        <div class="step-title">Análise de crédito no banco</div>
+        <div class="step-desc">Comprador inicia o processo de aprovação de crédito no banco escolhido (Caixa, Itaú, Bradesco, etc.). O banco faz análise cadastral, renda e avaliação do imóvel.</div>
+        <span class="step-tag tag-orange">~15–30 dias</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num blue">3</div>
+      <div class="step-body">
+        <div class="step-title">Contrato de Compromisso de Compra e Venda</div>
+        <div class="step-desc">Assinado assim que o crédito for aprovado. Inclui condicionamento à liberação do financiamento pelo banco. Sinal pago nesse momento.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num blue">4</div>
+      <div class="step-body">
+        <div class="step-title">Vistoria do banco no imóvel</div>
+        <div class="step-desc">O banco do comprador envia um engenheiro para avaliar e vistoriar o imóvel. Etapa necessária para liberar o crédito.</div>
+        <span class="step-tag tag-orange">~5–10 dias</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num blue">5</div>
+      <div class="step-body">
+        <div class="step-title">Escritura com quitação simultânea</div>
+        <div class="step-desc">O banco do comprador coordena com a Caixa (banco do vendedor) e ambos participam da escritura:</div>
+        <div style="margin-top:10px;padding:12px;background:var(--blue-light);border-radius:10px;">
+          <div style="font-size:13px;color:var(--blue);margin-bottom:6px;font-weight:700;">💸 Pagamentos simultâneos:</div>
+          <div style="font-size:13px;color:#1a3a6e;margin-bottom:4px;">→ Banco do comprador paga R$ 307.000 à Caixa (quita o financiamento do vendedor)</div>
+          <div style="font-size:13px;color:#1a3a6e;margin-bottom:4px;">→ Entrada do comprador + restante do crédito ao vendedor</div>
+          <div style="font-size:13px;color:#1a3a6e;">→ Imóvel transferido já com alienação fiduciária do novo banco</div>
+        </div>
+        <span class="step-tag tag-blue">Bancos coordenam entre si — rotineiro</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num blue">6</div>
+      <div class="step-body">
+        <div class="step-title">Registro no Cartório de Imóveis</div>
+        <div class="step-desc">A escritura é registrada transferindo o imóvel para o comprador, já com a nova alienação fiduciária (do banco do comprador) averbada.</div>
+        <span class="step-tag tag-orange">~5–15 dias úteis</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num blue">7</div>
+      <div class="step-body">
+        <div class="step-title">Entrega das chaves</div>
+        <div class="step-desc">Após confirmação do registro, chaves entregues ao comprador.</div>
+        <span class="step-tag tag-blue">✓ Concluído</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight" style="border-left: 3px solid var(--blue);">
+    <div class="highlight-title blue">📋 Resumo — Compra com Financiamento</div>
+    <div class="hl-row"><div class="hl-label">Prazo estimado total</div><div class="hl-val">45–90 dias</div></div>
+    <div class="hl-row"><div class="hl-label">ITBI</div><div class="hl-val">~3% — pago pelo comprador</div></div>
+    <div class="hl-row"><div class="hl-label">Escritura + registro</div><div class="hl-val">~R$ 5.000–8.000 — pago pelo comprador</div></div>
+    <div class="hl-row"><div class="hl-label">Complexidade</div><div class="hl-val">Média — depende do banco aprovando</div></div>
+  </div>
+
+  <div class="aviso">
+    <div class="aviso-title">⚠️ Importante para quem vai financiar</div>
+    <p>Inicie a análise de crédito no banco <strong>antes</strong> de fechar o contrato — ou inclua uma cláusula de condicionamento à aprovação do financiamento. Assim, se o banco recusar o crédito, as arras são devolvidas sem penalidade.</p>
+  </div>
+</div>
+
+<!-- ======================== -->
+<!--  FAQ                     -->
+<!-- ======================== -->
+<div class="section" style="margin-top:8px">
+  <div class="section-label">Dúvidas Frequentes</div>
+
+  <details>
+    <summary>O vendedor precisa quitar o financiamento antes? <span class="arrow">›</span></summary>
+    <div class="faq-body">Não. A quitação acontece <strong>simultaneamente</strong> à assinatura da escritura, com o dinheiro do comprador. O vendedor não precisa ter capital próprio para isso — é justamente o dinheiro da venda que quita o saldo devedor da Caixa.</div>
+  </details>
+
+  <details>
+    <summary>É seguro para o comprador? <span class="arrow">›</span></summary>
+    <div class="faq-body">Sim. Todo o processo passa pelo cartório de notas (escritura) e cartório de registro de imóveis — instituições públicas que garantem a transferência legal. O comprador só paga quando a escritura é lavrada com o imóvel livre de ônus.</div>
+  </details>
+
+  <details>
+    <summary>Posso financiar por qualquer banco? <span class="arrow">›</span></summary>
+    <div class="faq-body">Sim. Caixa, Itaú, Bradesco, Santander ou qualquer banco que opere com crédito imobiliário. Se usar a Caixa (mesmo banco do financiamento atual), o processo interno pode ser ligeiramente mais simples. Mas qualquer banco funciona.</div>
+  </details>
+
+  <details>
+    <summary>Qual o valor mínimo de entrada no financiamento? <span class="arrow">›</span></summary>
+    <div class="faq-body">Depende do banco e do perfil do comprador. Em geral, os bancos financiam entre 70% e 80% do valor do imóvel, então a entrada mínima costuma ser de 20% a 30%. Para R$ 680.000, isso representa entre R$ 136.000 e R$ 204.000 de entrada.</div>
+  </details>
+
+  <details>
+    <summary>E se o banco não aprovar o financiamento? <span class="arrow">›</span></summary>
+    <div class="faq-body">Se o contrato de compromisso incluir cláusula de condicionamento à aprovação do crédito (recomendado), as arras são devolvidas integralmente e o negócio desfeito sem penalidade para nenhuma das partes.</div>
+  </details>
+
+  <details>
+    <summary>Quem paga o ITBI e os custos cartorários? <span class="arrow">›</span></summary>
+    <div class="faq-body">Por convenção no mercado imobiliário de SP, esses custos são pagos pelo <strong>comprador</strong>. O ITBI é de ~3% sobre o valor da transação (para R$ 680k, aproximadamente R$ 20.400). Escritura e registro custam entre R$ 5.000 e R$ 8.000 dependendo do cartório.</div>
+  </details>
+</div>
+
+<!-- CONTATO -->
+<div class="section">
+  <div class="section-label">Fale com o Proprietário</div>
+  <div class="contact-block">
+    <div class="contact-name">Marcus</div>
+    <div class="contact-phone">(11) 99153-3610</div>
+    <div class="contact-sub">WhatsApp ou Instagram @freicaneca250</div>
+  </div>
+</div>
+
+<div class="footer">
+  Frei Caneca 250 · Apto 55 · Consolação, São Paulo<br>
+  Venda direta com o proprietário · Sem corretora
+</div>
+
+</body>
+</html>
